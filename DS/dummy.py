@@ -2,6 +2,15 @@ import re
 from bs4 import BeautifulSoup
 import requests
 from requests import Response
+from dotenv import load_dotenv
+import os
+import smtplib
+from email.mime.text import MIMEText
+
+load_dotenv()
+email_expeditor = os.getenv("EMAIL_EXPEDITOR")
+email_destinatar = os.getenv("EMAIL_DESTINATAR")
+parola = os.getenv("APP_PASS")
 
 adresa_produs = "https://www.emag.ro/laptop-lenovo-thinkpad-x1-carbon-gen-14-aura-edition-cu-procesor-intelr-coretm-ultra-7-355-pana-la-4-70ghz-14-wuxga-ips-touch-32gb-ram-1tb-ssd-intelr-graphics-windows-11-pro-black-21v700ggri/pd/DJ3ZT27BM/"
 PRET_REFERINTA = 15000
@@ -43,3 +52,15 @@ def verificare_pret(pret_referinta, pretul_actual):
 # Apelul corect al funcțiilor
 pret_curent = preluare_info(adresa_produs)
 verificare_pret(PRET_REFERINTA, pret_curent)
+
+def trimite_email(email_destinatar, subiect, continut):
+    mesaj = MIMEText(continut, "plain", "utf-8")
+    mesaj["Subiect"] = subiect
+    mesaj["From"] = str(email_expeditor)
+    mesaj["To"] = email_destinatar
+    with smtplib.SMTP_SSL("smtppro.zoho.eu", port=465) as conexiune:
+        conexiune.login(str(email_expeditor), str(parola))
+        conexiune.send_message(mesaj)
+    return True
+    
+trimite_email(email_destinatar, "Hello World", "Testez corpul acestui email")
