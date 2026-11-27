@@ -22,7 +22,7 @@ def preluare_info(url):
     
     continut_html = BeautifulSoup(raspuns_server.text, 'html.parser')
     
-    # 1. Extragem denumirea produsului (de obicei în tagul h1)
+    # 1. Extragem denumirea produsului
     titlu_tag = continut_html.find("h1", class_="page-title")
     if titlu_tag:
         denumire = titlu_tag.get_text(strip=True)
@@ -31,11 +31,22 @@ def preluare_info(url):
         
     print("Produsul găsit: ", denumire)
     
-    # 2. Extragem prețul
+    # 2. Extragem vânzătorul
+    # Pe eMAG, numele vânzătorului este de obicei în interiorul unui element legat de 'vendor'
+    vanzator_tag = continut_html.find("a", class_="vendor-name") or continut_html.find(class_="product-brand-name")
+    if vanzator_tag:
+        vanzator = vanzator_tag.get_text(strip=True)
+    else:
+        # Dacă nu găsește un element specific, verificăm după text sau setăm eMAG implicit
+        vanzator = "eMAG (sau necunoscut)"
+        
+    print("Vânzătorul: ", vanzator)
+    
+    # 3. Extragem prețul
     pret_tag = continut_html.find("p", class_="product-new-price")
     if pret_tag is None:
         print("Pretul nu a fost gasit")
-        return None, None
+        return None, None, None
     
     text_pret = pret_tag.get_text(strip=True)
     print("Pretul extras este: ", text_pret)
@@ -44,8 +55,8 @@ def preluare_info(url):
     pret_numeric = float(re.sub(r"[^\d.]", "", pret_curat))
     print("Pretul numeric (float) este: ", pret_numeric)
     
-    # Returnăm ambele informații
-    return denumire, pret_numeric
+    # Returnăm denumirea, prețul și vânzătorul
+    return denumire, pret_numeric, vanzator
 
 def trimite_email(email_destinatar, subiect, continut):
     mesaj = MIMEText(continut, "plain", "utf-8")
@@ -59,7 +70,7 @@ def trimite_email(email_destinatar, subiect, continut):
     print("Emailul a fost trimis cu succes!")
     return True
 
-def verificare_pret(pret_referinta, denumire, pretul_actual):
+def verificare_pret(pret_referinta, denumire, pretul_actual, vanzator):
     if pretul_actual is None:
         print("Nu se poate efectua verificarea deoarece prețul nu a fost preluat.")
         return
@@ -69,6 +80,7 @@ def verificare_pret(pret_referinta, denumire, pretul_actual):
         continut_email = (
             f"Pretul produsului a scazut!\n\n"
             f"Produs: {denumire}\n"
+            f"Vanzator: {vanzator}\n"
             f"Pret actual: {pretul_actual} Lei\n"
             f"Pret referinta: {pret_referinta} Lei"
         )
@@ -76,6 +88,6 @@ def verificare_pret(pret_referinta, denumire, pretul_actual):
     else:
         print("Pretul nu s-a modificat (sau a crescut). Nu se trimite email.")
 
-# Apelul funcțiilor (preluăm ambele valori returnate)
-nume_produs, pret_curent = preluare_info(adresa_produs)
-verificare_pret(PRET_REFERINTA, nume_produs, pret_curent)
+# Apelul funcțiilor (preluăm toate cele 3 valori returnate)
+nume_produs, pret_curent, nume_vanzator = preluare_info(adresa_produs)
+verificare_pret(PRET_REFERINTA, nume_produs, pret_curent, nume_vanzator)
