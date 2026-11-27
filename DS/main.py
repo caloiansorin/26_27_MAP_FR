@@ -26,9 +26,10 @@ def preluare_info(url):
         return None
     else:
         pret = pret.find(string=True, recursive=False)
-        pret_numeric = int(re.sub(pattern="\D", repl="", string=pret))
+        pret_numeric = int(re.sub(pattern=r"\D", repl="", string=pret))
         print("Pretul (numeric) este: ", pret_numeric) # aici returneaza un integer
-        print("Pretul este: ", pret.text) # dar aici returneaza un string
+        #print("Pretul este: ", pret.text) # dar aici returneaza un string
+        return pret_numeric
 
 def verificare_pret(pret_referinta, pretul_actual=preluare_info(adresa_produs)):
     if pretul_actual < pret_referinta:
@@ -38,7 +39,7 @@ def verificare_pret(pret_referinta, pretul_actual=preluare_info(adresa_produs)):
 
 def trimite_email(email_destinatar, subiect, continut):
     mesaj = MIMEText(continut, "plain", "utf-8")
-    mesaj["Subiect"] = subiect
+    mesaj["Subject"] = subiect
     mesaj["From"] = str(email_expeditor)
     mesaj["To"] = email_destinatar
     with smtplib.SMTP_SSL("smtppro.zoho.eu", port=465) as conexiune:
@@ -46,5 +47,5 @@ def trimite_email(email_destinatar, subiect, continut):
         conexiune.send_message(mesaj)
     return True
     
-trimite_email(email_destinatar, "Hello World", "Testez corpul acestui email")
+trimite_email(email_destinatar, "Pretul a scazut", "Pretul produsului este: [pretul_actual]")
 #verificare_pret(PRET_REFERINTA, preluare_info(adresa_produs))
