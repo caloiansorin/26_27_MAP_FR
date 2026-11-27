@@ -7,6 +7,12 @@ def preluare_info(url):
     antet_cerere: dict[str, str] = {"User-Agent": "Mozilla/5.0"}
     raspuns_server: Response = requests.get(url, headers=antet_cerere, timeout=15)
     raspuns_server.raise_for_status()
-    return raspuns_server.text
+    continut_html = BeautifulSoup(raspuns_server.text, 'html.parser')
+    pret = continut_html.find("p", "product-new-price")
+    if pret is None:
+        print("Pretul nu a fost gasit")
+        return None
+    else:
+        return pret
 
 print(preluare_info(adresa_produs))
