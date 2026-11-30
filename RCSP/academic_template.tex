@@ -1,0 +1,78 @@
+\documentclass[12pt,letterpaper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{cite}
+
+% --- Hyperlink Setup ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% --- Document Metadata ---
+\title{Title of Your Research Paper or Report}
+\author{Vornicu Adina-Elena \\ \small Faculty of Computer Science | "Vasile Alecsandri" University, Bacau}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Write a concise summary of your research here. State the background, the main problem or research question, the methodology used, the key results, and the primary conclusion. Keep it typically between 150 to 250 words.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+Introduce the topic, provide necessary background context, and review relevant literature. State your research objectives clearly and outline the structure of the paper.
+
+\section{Methodology}
+\label{sec:methodology}
+Describe the methods, models, or experimental setup used in your study. Provide enough detail so that another researcher could replicate your work. 
+
+You can include equations using standard LaTeX math formatting:
+\begin{equation}
+    E = mc^2
+    \label{eq:example}
+\end{equation}
+
+\section{Results}
+\label{sec:results}
+Present your findings clearly. You can use tables and figures to support your data.
+
+\begin{table}[h]
+    \centering
+    \caption{Example data table.}
+    \begin{tabular}{l c c}
+        \toprule
+        \textbf{Variable} & \textbf{Group A} & \textbf{Group B} \\
+        \midrule
+        Parameter 1 & 12.5 & 14.1 \\
+        Parameter 2 & 34.2 & 31.8 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:example}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+Interpret your results in the context of existing literature. Discuss the implications of your findings, potential limitations of your study, and directions for future research.
+
+\section{Conclusion}
+\label{sec:conclusion}
+Summarize the main contributions and takeaways of your research project or report.
+
+% --- References ---
+\bibliographystyle{plain}
+% Replace 'references' with your .bib filename if using BibTeX
+\bibliography{references} 
+
+\end{document}
