@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{parskip}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{footmisc}
+\usepackage{enumitem}
+
+% Setări pentru liste mai compacte
+\setlist{nosep, topsep=2pt, itemsep=2pt}
+
+\definecolor{titleblue}{RGB}{25, 55, 109}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=titleblue,
+    urlcolor=titleblue
+}
+
+\title{\textbf{\color{titleblue}Evaluarea critică a unui articol științific}\\[0.2em]
+\large Referat pentru disciplina "Redactare si comunicare științifică și profesională"}
+\author{Student: Vornicu Adina-Elena | Anul: II | Facultatea de Științe - Informatică (IFR)}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Articolul evaluat:} Enrico Del Re, ,,Technologies of Data Protection and Institutional Decisions for Data Sovereignty''\footnote{Articolul integral este disponibil la adresa: \url{https://www.mdpi.com/2078-2489/15/8/444}.}
+
+\section{Rezumat}
+Prezentul referat este construit în jurul unei lucrari de sinteză, ce susține că reglementările juridice actuale, precum Regulamentul general privind protecția datelor (GDPR), și tehnologiile existente de consolidare a confidențialității (PETs) nu sunt suficiente de unele singure pentru a garanta pe termen lung protecția datelor confidențiale și \emph{suveranitatea} acestora. Pentru a depăși aceste limite, autorul propune adoptarea paradigmei de \textbf{control al utilizării datelor} (\emph{Data Usage Control}) --- bazată pe encriptarea datelor și o nouă arhitectură hardware/software, susținută de standardizare și reglementare coordonată.
+
+Rigoarea academică este diminuată de tonul retoric pe alocuri polemic, de profunzimea tehnică redusă a arhitecturii propuse și de inconsecvențele bibliografice.
+
+\section{Calitățile principale ale articolului}
+Lucrarea este accesibilă, și poate servi drept material introductiv pentru studenții la informatică:
+\begin{itemize}
+    \item \textbf{Structură logică la nivel macro:} Organizarea în secțiuni clare, conduce cititorul în mod coerent, de la cadrul legislativ (GDPR și principiile UE) către riscurile actuale privind datele confidențiale, tehnologiile PET, arhitecturile de control și provocările instituționale.
+    \item \textbf{Integrarea politicilor publice cu ingineria sistemelor:} Autorul tratează protecția datelor ca pe o problemă de proiectare a sistemelor care necesită control asupra acestor date, nu doar un consimțământ inițial formal.
+    \item \textbf{Taxonomie accesibilă a tehnologiilor PET:} Tabelul~1\footnote{Del Re, E. (2024). Technologies of Data Protection and Institutional Decisions for Data Sovereignty. \emph{Information}, 15(8), 444, pag.6, Table 1.} din articol, sintetizează cele patru categorii identificate de OCDE (obfuscarea datelor, procesarea datelor criptate, analiza federată/distribuită și responsabilitatea datelor), oferind o privire comparativă rapidă asupra aplicațiilor și limitărilor.
+    \item \textbf{Identificarea unei lacune arhitecturale concrete:} Contrastul dintre soluțiile software deja experimentate (ex. International Data Spaces, proiectul DUCA, cercetările CNR) și absența suportului hardware dedicat pentru etichetarea memoriei și controlul ieșirilor evidențiază o direcție clară de cercetare.
+    \item \textbf{Evidențierea blocajelor socio-tehnice:} Planul în trei etape din Secțiunea~6 (cercetare susținută, acțiune rapidă și standardizare/certificare internațională inspirată de inițiative precum Cyber Resilience Act) subliniază faptul că soluțiile tehnice au nevoie de sprijin instituțional și industrial pentru a fi adoptate la scară largă.
+\end{itemize}
+
+\section{Aspecte mai puțin reușite și limitări}
+În pofida direcției generale utile, articolul prezintă deficiențe importante din punct de vedere tehnic, stilistic și editorial:
+\begin{itemize}
+    \item \textbf{Exagerări retorice și registru neuniform:} Expresii precum ,,sclavi digitali'' (\emph{digital slaves}), sau ,,mult mai rău decât celebrul Big Brother'', deplasează discursul dinspre analiza științifică obiectivă spre un eseu militant.
+    \item \textbf{Superficialitate în descrierea mecanismelor tehnice:} Elementele centrale ale arhitecturii propuse --- traducerea politicilor de utilizare în etichete hardware de memorie, propagarea lor în timpul execuției, filtrarea ieșirilor și recriptarea datelor modificate --- sunt prezentate doar la nivel conceptual, fără modele de amenințare, evaluări de performanță sau discuții privind atacurile prin canale laterale.
+    \item \textbf{Afirmații insuficient fundamentate:} Calificarea arhitecturii hardware/software drept o soluție ,,definitivă'' sau sugestia că datele convenționale destinate publicului larg ar putea fi suspectate implicit drept ,,date false'' (\emph{fake data}) simplifică excesiv probleme complexe de securitate, utilizabilitate și guvernanță.
+    \item \textbf{Deficiențe în redactarea bibliografiei:} Mai multe referințe sunt incomplete sau imprecise --- de exemplu, Referința~[2]\footnote{European Commission. IoT Privacy, Data Protection, Information Security. 2013. \url{https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0679} (accesat la 10 Iunie 2024).} citează un document IoT din 2013, dar trimite către linkul EUR-Lex al regulamentului GDPR (2016/679). Referința~[16]\footnote{IEEE Communications Magazine January 2017. \url{https://www.comsoc.org/publications/magazines/ieee-communications-magazine/issue/ieee-communications-magazine-january-2017} (accesat la 10 Iunie 2024).} citează un număr întreg al revistei \emph{IEEE Communications Magazine} în locul unui articol specific.
+    \item \textbf{Mici erori tipografice:} Greșeli minore de editare, precum ,,ZPKs'' în loc de ZKPs, sau ,,New Zeeland'', afectează acuratețea formală a textului.
+\end{itemize}
+
+\clearpage
+\section{Evaluarea compoziției și a stilului de redactare}
+Voi sintetiza în Tabelul~\ref{tab:compozitie} de mai jos, modul în care este construit articolul pe principalele dimensiuni ale comunicării științifice și profesionale.
+
+\begin{table}[h!]
+\centering
+\small
+\caption{Evaluarea compozițională a articolului Del Re (2024)}
+\label{tab:compozitie}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{9.2cm}}
+\toprule
+\textbf{Dimensiune} & \textbf{Calificativ} & \textbf{Analiza compoziției} \\
+\midrule
+Organizare și ghidare & Bună & Introducerea prezintă explicit structura fiecărei secțiuni, facilitând parcurgerea tranziției dintre aspectele juridice și cele tehnice. \\
+Claritate și accesibilitate & Moderată--Bună & Explicațiile generale privind limitele GDPR, tehnologiile PET și controlul utilizării sunt ușor de urmărit, dar distincția dintre confidențialitate, date confidențiale și suveranitatea datelor ar putea fi mai riguros delimitată. \\
+Comunicare vizuală & Moderată & Tabelul~1\footnotemark din articol este util, însă Figura~1\footnotemark este preluată direct dintr-o lucrare anterioară fără o sinteză proprie, iar articolul nu include un tabel comparativ între PETs și Data Usage Control. \\
+Rigoare și documentare & Slabă--Moderată & Se bazează preponderent pe rapoarte instituționale secundare (OCDE, UE) și pe un set restrâns de referințe, nu pe o trecere în revistă sistematică a literaturii de specialitate. \\
+Registru academic & Necesită îmbunătățiri & Combină expunerea tehnică cu apeluri emoționale și formulări colocviale, apropiindu-se mai mult de un comentariu de politici publice decât de un articol științific riguros. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Notele de subsol pentru tabel sincronizate cu numerotarea generală
+\addtocounter{footnote}{-1}
+\footnotetext{Del Re, E. (2024). Technologies of Data Protection and Institutional Decisions for Data Sovereignty. \emph{Information}, 15(8), 444, pag.6, Table 1.}
+\stepcounter{footnote}
+\footnotetext{Referinta [15] din articolul Del Re (2024): Lee, R.B. Rethinking computers for cybersecurity. IEEE Comput. 2015, 48, 16--25.}
+
+\section{Concluzii pentru comunicarea științifică în informatică}
+Acest articol oferă două lecții practice esențiale:
+\begin{enumerate}
+    \item \textbf{Adaptarea tonului și a afirmațiilor la publicul țintă:} Urgența retorică poate fi potrivită într-un document de politici publice, însă într-o publicație de informatică argumentația devine convingătoare atunci când afirmațiile sunt delimitate prin ipoteze explicite, compromisuri tehnice și dovezi empirice.
+    \item \textbf{Disciplină strictă în citare și prezentare vizuală:} Fiecare referință bibliografică trebuie să indice exact sursa care susține afirmația, iar elementele vizuale trebuie să clarifice activ diferențele arhitecturale sau conceptuale pentru cititor.
+\end{enumerate}
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+
+\bibitem{delre2024}
+Del Re, E. (2024). Technologies of Data Protection and Institutional Decisions for Data Sovereignty. \emph{Information}, 15(8), 444. (\url{https://www.mdpi.com/2078-2489/15/8/444})
+
+\bibitem{ec2012}
+European Commission. (2012). \emph{SEC(2012)72 Final}, p. 7 (citat în Del Re, 2024, Ref. [1]).
+
+\bibitem{gdpr2016}
+European Parliament and Council. (2016). Regulation (EU) 2016/679 (General Data Protection Regulation --- GDPR), \emph{Official Journal of the European Union}, L 119, 1--88 (citat în Del Re, 2024, Ref. [2] și Ref. [3]).
+
+\bibitem{oecd2023}
+OECD. (2023). \emph{Emerging Privacy-Enhancing Technologies: Current Regulatory and Policy Approaches}, OECD Digital Economy Papers, No. 351, OECD Publishing, Paris (citat în Del Re, 2024, Ref. [6]).
+
+\bibitem{jung2022}
+Jung, C., \& D\"orr, J. (2022). Data Usage Control. In B. Otto, M. ten Hompel, \& S. Wrobel (Eds.), \emph{Designing Data Spaces}, Springer, Cham (citat în Del Re, 2024, Ref. [7]).
+
+\bibitem{delre2020}
+Del Re, E. (2020). Which future strategy and policies for privacy in 5G and beyond? In \emph{Proceedings of the 2020 IEEE 3rd 5G World Forum (5GWF)}, pp. 235--238 (citat în Del Re, 2024, Ref. [8]).
+
+\bibitem{munoz2019}
+Mu\~noz-Arcentales, A., L\'opez-Pernas, S., Pozo, A., Alonso, \'A., Salvach\'ua, J., \& Huecas, G. (2019). An architecture for providing data usage and access control in data sharing ecosystems. \emph{Procedia Computer Science}, 160, 590--597 (citat în Del Re, 2024, Ref. [9]).
+
+\bibitem{ids2024}
+International Data Spaces Association (IDSA). \emph{Data Sovereignty --- Updated Position Paper on Data Usage Control in the IDS} (citat în Del Re, 2024, Ref. [10]; Otto, B., 2022, Ref. [11]).
+
+\bibitem{duca}
+European Union Horizon / CORDIS. \emph{DUCA Project} (Grant ID: 101086308) (citat în Del Re, 2024, Ref. [12]).
+
+\bibitem{lazouski2010}
+Lazouski, A., Martinelli, F., \& Mori, P. (2010). Usage control in computer security: A survey. \emph{Computer Science Review}, 4(2), 81--99 (citat în Del Re, 2024, Ref. [13]; Marra et al., 2019, Ref. [14]).
+
+\bibitem{lee2015}
+Lee, R. B. (2015). Rethinking computers for cybersecurity. \emph{IEEE Computer}, 48(1), 16--25 (citat în Del Re, 2024, Ref. [15]; \emph{IEEE Communications Magazine}, Jan. 2017, Ref. [16]).
+
+\bibitem{cra}
+European Union. \emph{Cyber Resilience Act (CRA)} (citat în Del Re, 2024, Ref. [17]).
+
+\end{thebibliography}
+
+\end{document}
